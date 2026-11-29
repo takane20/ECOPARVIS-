@@ -2,3 +2,6 @@ streamlit>=1.40
 reportlab>=4.0
 requests>=2.31
 pandas>=2.0
+folium>=0.15
+streamlit-folium>=0.20
+shapely>=2.0
