@@ -3,7 +3,7 @@ import hmac
 from html import escape
 
 import pandas as pd
-import streamlit as st
+from ui import st
 
 import config
 import database
