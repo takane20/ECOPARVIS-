@@ -1,7 +1,7 @@
 """Page Historique : accessible seulement avec le n° de commande ET le numéro WhatsApp."""
 from html import escape
 
-import streamlit as st
+from ui import st
 
 import database
 from outils import cle_contact, fcfa, numero_commande_valide
