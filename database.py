@@ -40,7 +40,7 @@ def backend():
 
 def _rest(methode, params=None, json=None, prefer=None):
     url, cle = _supabase()
-        entetes = {"apikey": cle, "Content-Type": "application/json"}
+    entetes = {"apikey": cle, "Content-Type": "application/json"}
     if not cle.startswith("sb_"):  # anciennes clés (service_role) : aussi en Authorization
         entetes["Authorization"] = f"Bearer {cle}"
     if prefer:
