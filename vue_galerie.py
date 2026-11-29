@@ -1,7 +1,7 @@
 """Page Galerie : toutes les images galerie_*.jpg du dépôt."""
 import re
 
-import streamlit as st
+from ui import st
 
 from outils import image_b64, liste_images
 
