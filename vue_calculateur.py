@@ -61,7 +61,7 @@ def _bouton_partage_pdf(pdf_bytes, nom_fichier, texte):
     texte_js = json.dumps(texte).replace("</", "<\\/")
     components.html(f"""
     <button id="b" style="width:100%;padding:14px;border:0;border-radius:10px;background:#25D366;color:white;
-        font-size:16px;font-weight:700;font-family:sans-serif;cursor:pointer;">📲 Partager le PDF sur WhatsApp</button>
+        font-size:16px;font-weight:700;font-family:sans-serif;cursor:pointer;">Partager le PDF sur WhatsApp</button>
     <p id="m" style="font:13px sans-serif;color:#555;margin:8px 0 0;"></p>
     <script>
     const msg = document.getElementById('m');
@@ -264,7 +264,7 @@ def afficher(T):
         </div>""", unsafe_allow_html=True)
 
         def _sans_icone(titre):
-            return titre.split(" ", 1)[-1] if " " in titre else titre
+            return titre
 
         st.markdown(f"""
         <div class="card">
