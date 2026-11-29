@@ -1,5 +1,5 @@
 """Page Contact et questions fréquentes."""
-import streamlit as st
+from ui import st
 
 import config
 
