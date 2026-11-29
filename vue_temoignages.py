@@ -1,5 +1,5 @@
 """Page Témoignages."""
-import streamlit as st
+from ui import st
 
 
 def afficher(T):
