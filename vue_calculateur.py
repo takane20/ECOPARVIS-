@@ -5,7 +5,7 @@ import math
 import urllib.parse
 from importlib.util import find_spec
 
-import streamlit as st
+from ui import st
 import streamlit.components.v1 as components
 
 import calcul
