@@ -24,15 +24,8 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
 * { font-family: 'Poppins', sans-serif; }
-/* Mode sombre - forcer couleurs texte */
 .stMarkdown p { color: inherit !important; }
 h1, h2, h3, h4, h5, h6 { color: #1B5E20 !important; }
-.stApp { color: #1a1a1a !important; }
-[data-theme="dark"] .card, [data-theme="dark"] .contact-card,
-[data-theme="dark"] .historique-card, [data-theme="dark"] .temoignage-card,
-[data-theme="dark"] .apercu-pave, [data-theme="dark"] .paiement-box { 
-    color: #1a1a1a !important; background-color: #f1f8e9 !important; 
-}
 .contact-card p, .contact-card h4 { color: #1B5E20 !important; }
 .card p, .card h4 { color: #1a1a1a !important; }
 .historique-card { color: #1a1a1a !important; }
@@ -73,9 +66,9 @@ h1, h2, h3, h4, h5, h6 { color: #1B5E20 !important; }
 .stButton>button:hover { background: linear-gradient(135deg, #1B5E20, #0a3d0a); transform: translateY(-1px); }
 
 /* ─── Mobile : plus lisible et plus facile à toucher ─── */
-.block-container, [data-testid="stMainBlockContainer"] { padding-top: 1.5rem !important; }
+.block-container, [data-testid="stMainBlockContainer"] { padding-top: 4.5rem !important; }
 @media (max-width: 640px) {
-  .block-container, [data-testid="stMainBlockContainer"] { padding-left: 0.9rem !important; padding-right: 0.9rem !important; padding-top: 1rem !important; }
+  .block-container, [data-testid="stMainBlockContainer"] { padding-left: 0.9rem !important; padding-right: 0.9rem !important; padding-top: 4.2rem !important; }
   .main-title { font-size: 28px; }
   .section-title { font-size: 20px; margin-top: 18px; }
   .logo-box { padding: 12px 22px; }
@@ -87,6 +80,29 @@ h1, h2, h3, h4, h5, h6 { color: #1B5E20 !important; }
   .progress-bar { padding: 8px 4px; }
   .prog-step { font-size: 10px; }
   .card, .contact-card, .paiement-box { padding: 14px; }
+}
+
+/* ─── Aperçu du pavé ─── */
+.apercu-titre { font-size: 13px; color: #777; margin-bottom: 10px; }
+.apercu-legende { font-size: 12px; color: #555; margin: 0; }
+
+/* ─── Mode sombre : textes clairs et cartes sombres, lisibles et reposants ─── */
+@media (prefers-color-scheme: dark) {
+  h1, h2, h3, h4, h5, h6, h3[style*="#1B5E20"] { color: #81C784 !important; }
+  .main-title, .section-title { color: #81C784; }
+  .card, .contact-card, .historique-card, .temoignage-card, .apercu-pave, .paiement-box, .nav-card, .progress-bar {
+    background: #17261c !important; color: #e8f5e9 !important; border-color: #2E7D32 !important; }
+  .card p, .card h4, .card b, .card span, .contact-card p, .contact-card h4, .contact-card b,
+  .temoignage-card p, .historique-card, .historique-card b, .apercu-pave p { color: #e8f5e9 !important; }
+  .nav-title { color: #A5D6A7 !important; }
+  .nav-desc { color: #b7c9ba !important; }
+  .nav-icon svg { color: #A5D6A7 !important; stroke: #A5D6A7 !important; }
+  .eco-badge { background: linear-gradient(135deg, #17261c, #1f3a27) !important; color: #C8E6C9 !important; border-color: #4CAF50 !important; }
+  .eco-badge span { color: #A5D6A7 !important; }
+  .color-notice { background: #3a3216 !important; color: #ffe082 !important; }
+  .prog-step.active { color: #A5D6A7 !important; }
+  .prog-step.done { color: #66BB6A !important; }
+  .prog-step.inactive { color: #757575 !important; }
 }
 </style>
 """
