@@ -15,6 +15,7 @@ from notifications import envoyer_email_notification
 from outils import contact_valide, fcfa
 from recu_pdf import generer_recu_pdf
 from styles import motif_icon_html
+from apercu import apercu_html
 
 COULEUR_KEYS = ["rouge", "vert", "jaune", "gris", "violet", "bleu", "noir", "blanc", "orange"]
 COULEUR_CSS = {"rouge": "#8B2500", "vert": "#2E7D32", "jaune": "#F9A825", "gris": "#424242",
@@ -250,18 +251,10 @@ def afficher(T):
             <span style="font-size:13px;">{T['plastique_label']}</span>
         </div>""", unsafe_allow_html=True)
 
-        couleur_hex = COULEUR_CSS.get(couleur_choisie, "#5D4037")
-        forme_css = "50%" if forme_choisie == "hexagone" else ("30% 70% 70% 30%" if forme_choisie == "hisz" else "8px")
-        st.markdown(f"""
-        <div class="apercu-pave">
-            <p style="font-size:13px;color:#777;margin-bottom:10px;">{T['apercu_pave']}</p>
-            <div style="width:100px;height:100px;background:{couleur_hex};border-radius:{forme_css};
-                        margin:0 auto 10px;box-shadow:0 4px 12px rgba(0,0,0,0.3);
-                        display:flex;align-items:center;justify-content:center;color:white;font-size:11px;">
-                {motif_icon_html(motif_choisi, color="white", size=40)}
-            </div>
-            <p style="font-size:12px;color:#555;">{forme_label} · {couleur_label[:20]}</p>
-        </div>""", unsafe_allow_html=True)
+                        couleurs_apercu = [COULEUR_CSS.get(c, "#5D4037") for c in
+                           (choisies if option_couleur == T["melange"] and choisies else [couleur_choisie])]
+        st.markdown(apercu_html(T["apercu_pave"], forme_choisie, couleurs_apercu, motif_choisi,
+                                f"{forme_label} · {couleur_label[:20]}"), unsafe_allow_html=True)
 
         def _sans_icone(titre):
             return titre
