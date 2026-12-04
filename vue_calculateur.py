@@ -235,8 +235,7 @@ def afficher(T):
         zone_label = zones[zone]
         pluies = {"faible": T["faible"], "moderee": T["moderee"], "forte": T["forte"]}
         pluie = st.select_slider(T["pluie_label"], options=list(pluies), format_func=lambda k: pluies[k])
-
-    # ── Calcul (une seule fois, règles dans config.py)
+          # ── Calcul (une seule fois, règles dans config.py)
     r = calcul.calculer(type_pave, surface, supplement_couleur, supplement_forme, supplement_motif, zone)
     montant_total, montant_paves = r["montant_total"], r["montant_paves"]
     frais, economie, total_plastique = r["frais_livraison"], r["economie"], r["total_plastique"]
@@ -251,7 +250,7 @@ def afficher(T):
             <span style="font-size:13px;">{T['plastique_label']}</span>
         </div>""", unsafe_allow_html=True)
 
-                        couleurs_apercu = [COULEUR_CSS.get(c, "#5D4037") for c in
+        couleurs_apercu = [COULEUR_CSS.get(c, "#5D4037") for c in
                            (choisies if option_couleur == T["melange"] and choisies else [couleur_choisie])]
         st.markdown(apercu_html(T["apercu_pave"], forme_choisie, couleurs_apercu, motif_choisi,
                                 f"{forme_label} · {couleur_label[:20]}"), unsafe_allow_html=True)
