@@ -196,3 +196,69 @@ def statistiques(devis):
             par_jour[f"{jour[6:]}-{jour[3:5]}-{jour[:2]}"] += d.get("montant_total") or 0
     s["par_jour"] = dict(sorted(par_jour.items()))
     return s
+
+
+# ─── Visites du site (statistiques anonymes : page, langue, jour, session) ───
+def _rest_visites(methode, params=None, json=None):
+    url, cle = _supabase()
+    entetes = {"apikey": cle, "Content-Type": "application/json"}
+    if not cle.startswith("sb_"):
+        entetes["Authorization"] = f"Bearer {cle}"
+    if methode == "POST":
+        entetes["Prefer"] = "return=minimal"
+    return requests.request(methode, f"{url}/rest/v1/visites", headers=entetes,
+                            params=params, json=json, timeout=5)
+
+
+def _table_visites_locale():
+    conn = _sqlite()
+    try:
+        conn.execute("CREATE TABLE IF NOT EXISTS visites (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                     "date TEXT, jour TEXT, page TEXT, langue TEXT, session TEXT)")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def enregistrer_visite(page, langue, session):
+    n = maintenant()
+    ligne = {"date": n.strftime("%Y-%m-%d %H:%M"), "jour": n.strftime("%Y-%m-%d"),
+             "page": page, "langue": langue, "session": session}
+    if _supabase():
+        try:
+            _rest_visites("POST", json=ligne).raise_for_status()
+            return
+        except requests.RequestException:
+            pass  # base en ligne injoignable : on garde la visite en local
+    _table_visites_locale()
+    conn = _sqlite()
+    try:
+        conn.execute("INSERT INTO visites (date, jour, page, langue, session) VALUES (?,?,?,?,?)",
+                     (ligne["date"], ligne["jour"], page, langue, session))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def get_visites(maximum=20000):
+    """Toutes les visites (par lots de 1000, limite imposée par Supabase)."""
+    if _supabase():
+        try:
+            lignes, debut = [], 0
+            while debut < maximum:
+                r = _rest_visites("GET", params={"select": "*", "order": "id.desc", "limit": 1000, "offset": debut})
+                r.raise_for_status()
+                lot = r.json()
+                lignes += lot
+                if len(lot) < 1000:
+                    break
+                debut += 1000
+            return lignes
+        except requests.RequestException:
+            pass
+    _table_visites_locale()
+    conn = _sqlite()
+    try:
+        return [dict(r) for r in conn.execute("SELECT * FROM visites ORDER BY id DESC LIMIT ?", (maximum,))]
+    finally:
+        conn.close()
