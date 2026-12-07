@@ -7,6 +7,7 @@ from ui import st
 
 import config
 import database
+import vue_visites
 from outils import fcfa, secret
 
 
@@ -104,3 +105,4 @@ def afficher(T):
         _connexion(T)
     else:
         _tableau_de_bord(T)
+        vue_visites.afficher()
