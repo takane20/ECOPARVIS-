@@ -8,6 +8,7 @@ from ui import st, icone
 
 import database
 import styles
+import suivi
 import vue_accueil
 import vue_admin
 import vue_calculateur
@@ -70,6 +71,9 @@ cle_admin = secret("ADMIN_URL_KEY")
 cle_url = st.query_params.get("admin")
 if cle_admin and cle_url and hmac.compare_digest(str(cle_url).encode(), str(cle_admin).encode()):
     menu = 6
+
+# ─── Statistiques de visites anonymes ────────────────────────────────────────
+suivi.compter(menu, langue)
 
 # ─── Pages ───────────────────────────────────────────────────────────────────
 if menu == 0:
