@@ -1,1 +1,3 @@
 .venv
+ecoparvis.db
+__pycache__/
