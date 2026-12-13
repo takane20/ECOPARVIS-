@@ -20,10 +20,10 @@ def envoyer_email_notification(nom, contact, type_pave, surface, montant_total, 
         msg = MIMEMultipart()
         msg["From"] = expediteur
         msg["To"] = config.EMAIL_CONTACT
-        msg["Subject"] = f"Commande {numero} — {nom}"
+        msg["Subject"] = f"Commande {numero}, {nom}"
         corps = (f"Nouvelle commande ST-Ecoparvis !\n\nN° commande : {numero}\nClient : {nom}\n"
                  f"Contact : {contact}\nType : {type_pave}\nSurface : {surface} m²\n"
-                 f"Zone : {zone}\nMontant : {fcfa(montant_total)}\n\n— ST-Ecoparvis")
+                 f"Zone : {zone}\nMontant : {fcfa(montant_total)}\n\nST-Ecoparvis")
         msg.attach(MIMEText(corps, "plain", "utf-8"))
         with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as serveur:
             serveur.starttls()
