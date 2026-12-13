@@ -1,5 +1,5 @@
 """
-RÉGLAGES D'ECOPARVIS — c'est le seul fichier à modifier pour changer
+RÉGLAGES D'ECOPARVIS : c'est le seul fichier à modifier pour changer
 les prix, les contacts et les zones de livraison. Ne touche pas au reste.
 """
 
