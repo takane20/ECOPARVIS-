@@ -4,7 +4,7 @@ from ui import st
 
 def afficher(T):
     st.markdown(f'<div class="section-title">{T.get("temoignages_titre", "⭐ Témoignages Clients")}</div>', unsafe_allow_html=True)
-    st.caption("🔎 Exemples illustratifs — le projet est en phase de prototype et n'a pas encore de clients réels. Ces témoignages montrent le type de retour attendu, pas de vraies commandes livrées.")
+    st.caption("🔎 Exemples illustratifs. Le projet est en phase de prototype et n'a pas encore de clients réels. Ces témoignages montrent le type de retour attendu, pas de vraies commandes livrées.")
     temoignages = [
         {"nom": "Kouassi A.", "ville": "Cotonou", "note": "⭐⭐⭐⭐⭐",
          "texte": "Des pavés d'une qualité exceptionnelle ! Ma cour est magnifique et plus aucune flaque d'eau après la pluie."},
@@ -22,5 +22,6 @@ def afficher(T):
         <div class="temoignage-card">
             <p style="font-size:20px;margin:0;">{t['note']}</p>
             <p style="font-style:italic;color:#444;margin:8px 0;">"{t['texte']}"</p>
-            <p style="color:#2E7D32;font-weight:bold;margin:0;">— {t['nom']}, {t['ville']}</p>
+            <p style="color:#2E7D32;font-weight:bold;margin:0;">{t['nom']}, {t['ville']}</p>
         </div>""", unsafe_allow_html=True)
+        
