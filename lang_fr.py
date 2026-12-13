@@ -1,8 +1,8 @@
-# Textes de l'application — Français
+# Textes de l'application, Français
 TEXTES = {
     'titre': 'ST-ECOPARVIS',
     'slogan': "Chaque déchet est une brique d'avenir",
-    'sous_titre': 'Pavés écologiques recyclés — zéro résidu, haute performance · Au service du patrimoine touristique béninois',
+    'sous_titre': 'Pavés écologiques recyclés, zéro résidu, haute performance · Au service du patrimoine touristique béninois',
     'nav': ['🏠 Accueil', '🧮 Calculateur & Devis', '📸 Galerie', '📞 Contact', '📋 Mon Historique', '⭐ Témoignages', '🔐 Admin'],
     'que_faire': 'Que souhaitez-vous faire ?',
     'nos_engagements': 'nos_engagements, Notre concept, nos valeurs, nos engagements',
@@ -44,7 +44,7 @@ TEXTES = {
     'commande_confirmee': '✅ Commande confirmée ! Voici votre reçu :',
     'repondrons': '📬 Nous vous répondrons sous **24h**. Merci de votre confiance !',
     'proceder_paiement': '### 💳 Procédez au paiement de',
-    'localisation': 'Bénin — projet en phase de prototype, adresse précise communiquée sur demande',
+    'localisation': 'Bénin, projet en phase de prototype, adresse précise communiquée sur demande',
     'temoignages_titre': '⭐ Témoignages Clients',
     'admin_titre': '🔐 Tableau de Bord Admin',
     'devis_label': '📋 Devis',
