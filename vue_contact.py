@@ -9,7 +9,7 @@ def afficher(T):
     paiements = "".join(f"<p>📱 <b>{p['nom']} :</b> {p['numero']}</p>" for p in config.PAIEMENTS)
     st.markdown(f"""
     <div class="contact-card">
-        <h4>♻️ ST-Ecoparvis — Bénin</h4>
+        <h4>♻️ ST-Ecoparvis, Bénin</h4>
         <p><i>"Chaque déchet est une brique d'avenir"</i></p><br>
         <p>💬 <b>WhatsApp :</b> {config.WHATSAPP_AFFICHAGE}</p>
         {paiements}
@@ -27,3 +27,4 @@ def afficher(T):
         st.write(T.get("faq3_r", f"Oui ! Contactez-nous sur WhatsApp au {config.WHATSAPP_AFFICHAGE}."))
     with st.expander(T.get("faq4_q", "💰 Les prix affichés sont-ils définitifs ?")):
         st.write(T.get("faq4_r", "Les prix sont des estimations. Le montant définitif est confirmé sous 24h."))
+        
