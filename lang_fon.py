@@ -1,4 +1,4 @@
-# Textes de l'application — Fon
+# Textes de l'application, Fon
 TEXTES = {
     'titre': 'ST-ECOPARVIS',
     'slogan': 'Bɔbɔ bǐ nyí agbǎ ɖokpo',
