@@ -95,7 +95,7 @@ def _confirmation(T, c):
     st.download_button(T.get("telecharger_recu", "📄 Télécharger mon reçu PDF"), data=c["pdf"],
                        file_name=f"Recu_ST_Ecoparvis_{c['numero']}.pdf", mime="application/pdf")
     _bouton_partage_pdf(c["pdf"], f"Recu_ST_Ecoparvis_{c['numero']}.pdf",
-                        f"Mon reçu ST-Ecoparvis N° {c['numero']} — {fcfa(c['montant_total'])}")
+                        f"Mon reçu ST-Ecoparvis N° {c['numero']}, {fcfa(c['montant_total'])}")
 
     st.markdown(f"### 💳 Procédez au paiement de **{fcfa(c['montant_total'])}**")
     for colonne, p in zip(st.columns(len(config.PAIEMENTS)), config.PAIEMENTS):
@@ -110,7 +110,7 @@ def _confirmation(T, c):
                  "demandez-nous confirmation sur WhatsApp avant d'envoyer.")
 
     texte_wa = (
-        f"♻️ *COMMANDE ST-ECOPARVIS — {c['numero']}*\n\n"
+        f"♻️ *COMMANDE ST-ECOPARVIS, {c['numero']}*\n\n"
         f"👤 *Nom :* {c['nom']}\n📞 *Contact :* {c['contact']}\n📍 *Zone :* {c['zone']}\n"
         f"🏛️ *Type de projet :* {c['type_projet']}\n\n"
         f"🧱 *Détails :*\n- Type : {c['type_pave']}\n- Forme : {c['forme']}\n"
@@ -120,7 +120,7 @@ def _confirmation(T, c):
         f"💰 *TOTAL : {fcfa(c['montant_total'])}*\n\n📎 Je joins mon reçu PDF."
     )
     st.markdown(f"[{T.get('envoyer_wa', '➡️ Envoyer aussi sur WhatsApp')}]({_lien_whatsapp(texte_wa)})")
-    texte_partage = (f"J'ai reçu un devis ST-Ecoparvis pour {c['surface']} m² — Montant : "
+    texte_partage = (f"J'ai reçu un devis ST-Ecoparvis pour {c['surface']} m². Montant : "
                      f"{fcfa(c['montant_total'])}. N° commande : {c['numero']}")
     st.markdown(f"[📤 {T['partager']}](https://wa.me/?text={urllib.parse.quote(texte_partage)})")
     st.caption(f"🔖 Gardez votre n° de commande **{c['numero']}** : il sert à retrouver votre devis dans « Mon historique ».")
@@ -307,7 +307,7 @@ def afficher(T):
             if not nom_client or not contact:
                 st.error(T.get("nom_contact_requis", "Veuillez remplir votre nom et votre contact."))
             elif not contact_valide(contact):
-                st.error("📞 Le numéro de contact ne semble pas valide — utilisez uniquement des chiffres (8 à 15), avec ou sans indicatif (+229...).")
+                st.error("📞 Le numéro de contact ne semble pas valide. Utilisez uniquement des chiffres (8 à 15), avec ou sans indicatif (+229...).")
             else:
                 nom_client, contact = nom_client.strip(), contact.strip()
                 numero = database.creer_devis(nom_client, contact, types_pave[type_pave], surface, zone_label,
@@ -335,8 +335,9 @@ def afficher(T):
                                    placeholder=T.get("placeholder_projet", "Ex: Route courbe 200m..."))
         if st.button(T["devis_complexe_btn"]):
             if description:
-                msg = f"📋 *DEMANDE DEVIS SUR MESURE — ST-ECOPARVIS*\n\n📝 *Description du projet :*\n{description}"
+                msg = f"📋 *DEMANDE DEVIS SUR MESURE, ST-ECOPARVIS*\n\n📝 *Description du projet :*\n{description}"
                 st.success(T.get("envoyer_demande", "✅ Demande prête !"))
                 st.markdown(f"[➡️ Envoyer la demande sur WhatsApp]({_lien_whatsapp(msg)})")
             else:
                 st.error(T.get("desc_vide", "Veuillez décrire votre projet."))
+  
