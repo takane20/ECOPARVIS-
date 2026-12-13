@@ -1,8 +1,8 @@
-# Textes de l'application — Yoruba
+# Textes de l'application, Yoruba
 TEXTES = {
     'titre': 'ST-ECOPARVIS',
     'slogan': 'Ẹ̀tàn kọọkan jẹ́ gẹ̀lẹ̀ kan fún ọjọ́ iwájú',
-    'sous_titre': 'Pavé tí a tún ṣe — kò sí ègbin, agbára gíga',
+    'sous_titre': 'Pavé tí a tún ṣe, kò sí ègbin, agbára gíga',
     'nav': ['🏠 Ilé', '🧮 Iṣirò & Iye Owó', '📸 Àwòrán', '📞 Kan Sí Wa', '📋 Ìtàn Mi', '⭐ Ẹ̀rí Àwọn', '🔐 Admin'],
     'decouvrir': 'Ṣàwárí ST-Ecoparvis',
     'commander': 'Fí àṣẹ',
