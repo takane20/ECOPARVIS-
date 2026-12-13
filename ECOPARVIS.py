@@ -1,5 +1,5 @@
 """
-ST-ECOPARVIS — Pavés écologiques · Bénin
+ST-ECOPARVIS, Pavés écologiques · Bénin
 Fichier principal : il assemble les pages. Les prix et contacts sont dans config.py.
 """
 import hmac
@@ -90,3 +90,4 @@ elif menu == 5:
     vue_temoignages.afficher(T)
 else:
     vue_admin.afficher(T)
+  
