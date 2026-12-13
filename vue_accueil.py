@@ -5,12 +5,12 @@ import streamlit.components.v1 as components
 from outils import image_b64, liste_images
 
 LEGENDES = [
-    "Visuel d'inspiration — finition",
-    "Visuel d'inspiration — mélange turquoise & or",
-    "Visuel d'inspiration — motif hexagonal",
-    "Visuel d'inspiration — gamme colorée",
-    "Visuel d'inspiration — texture haute performance",
-    "Visuel d'inspiration — dalles",
+    "Visuel d'inspiration, finition",
+    "Visuel d'inspiration, mélange turquoise & or",
+    "Visuel d'inspiration, motif hexagonal",
+    "Visuel d'inspiration, gamme colorée",
+    "Visuel d'inspiration, texture haute performance",
+    "Visuel d'inspiration, dalles",
 ]
 
 
@@ -52,7 +52,7 @@ def _carrousel():
       {diapos}
     </div>"""
     components.html(html, height=300)
-    st.caption("Visuels d'inspiration en défilement automatique — projet en phase de prototype.")
+    st.caption("Visuels d'inspiration en défilement automatique, projet en phase de prototype.")
 
 
 def afficher(T, aller):
@@ -99,3 +99,4 @@ def afficher(T, aller):
         with colonne:
             st.markdown(f'<div class="stat-card"><div class="stat-number">{nombre}</div>'
                         f'<div class="stat-label">{libelle}</div></div>', unsafe_allow_html=True)
+    
