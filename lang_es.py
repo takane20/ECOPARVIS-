@@ -1,8 +1,8 @@
-# Textes de l'application — Español
+# Textes de l'application, Español
 TEXTES = {
     'titre': 'ST-ECOPARVIS',
     'slogan': 'Cada residuo es un ladrillo para el futuro',
-    'sous_titre': 'Adoquines ecológicos reciclados — cero residuos, alto rendimiento',
+    'sous_titre': 'Adoquines ecológicos reciclados, cero residuos, alto rendimiento',
     'nav': ['🏠 Inicio', '🧮 Calculadora & Presupuesto', '📸 Galería', '📞 Contacto', '📋 Mi Historial', '⭐ Testimonios', '🔐 Admin'],
     'decouvrir': 'Descubrir ST-Ecoparvis',
     'commander': 'Realizar pedido',
@@ -41,7 +41,7 @@ TEXTES = {
     'partager': '📤 Compartir este presupuesto',
     'historique_label': '📋 Mi Historial',
     'contact_page': 'Contáctenos',
-    'localisation': 'Benín — proyecto en fase de prototipo, dirección exacta disponible previa solicitud',
+    'localisation': 'Benín, proyecto en fase de prototipo, dirección exacta disponible previa solicitud',
     'plastique_label': 'kg de residuos plásticos retirados!',
     'resistance_label': 'Resistencia mecánica',
     'simulation_label': 'Simulación de lluvia',
