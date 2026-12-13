@@ -1,8 +1,8 @@
-# Textes de l'application — English
+# Textes de l'application, English
 TEXTES = {
     'titre': 'ST-ECOPARVIS',
     'slogan': 'Every waste is a brick for the future',
-    'sous_titre': "Recycled ecological paving — zero waste, high performance · Serving Benin's tourism heritage",
+    'sous_titre': "Recycled ecological paving, zero waste, high performance · Serving Benin's tourism heritage",
     'nav': ['🏠 Home', '🧮 Calculator & Quote', '📸 Gallery', '📞 Contact', '📋 My History', '⭐ Testimonials', '🔐 Admin'],
     'que_faire': 'What would you like to do?',
     'nos_engagements': 'Our concept, values and commitments',
@@ -43,7 +43,7 @@ TEXTES = {
     'commande_confirmee': '✅ Order confirmed! Here is your receipt:',
     'repondrons': '📬 We will reply within **24h**. Thank you for your trust!',
     'proceder_paiement': '### 💳 Proceed to payment of',
-    'localisation': 'Benin — prototype stage, exact address available on request',
+    'localisation': 'Benin, prototype stage, exact address available on request',
     'temoignages_titre': '⭐ Customer Testimonials',
     'admin_titre': '🔐 Admin Dashboard',
     'devis_label': '📋 Quotes',
