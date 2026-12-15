@@ -253,7 +253,7 @@ def afficher(T):
         couleurs_apercu = [COULEUR_CSS.get(c, "#5D4037") for c in
                            (choisies if option_couleur == T["melange"] and choisies else [couleur_choisie])]
         st.markdown(apercu_html(T["apercu_pave"], forme_choisie, couleurs_apercu, motif_choisi,
-                                f"{forme_label} · {couleur_label[:20]}"), unsafe_allow_html=True)
+                                f"{forme_label} · {couleur_label}"), unsafe_allow_html=True)
 
         def _sans_icone(titre):
             return titre
